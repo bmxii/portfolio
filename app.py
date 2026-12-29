@@ -17,7 +17,7 @@ load_dotenv()
 
 # Configure app for SQLAlchemy with environment-based database URL
 app = Flask(__name__)
-app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL', 'sqlite:///messages.db')
+app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL') or 'sqlite:///messages.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 
@@ -47,9 +47,18 @@ def favicon():
     return app.send_static_file('brand/favicon.ico')
 
 
+def store_ready():
+    return os.getenv('RENDER') != 'true' or os.getenv('CONTACT_STORE_READY') == '1'
+
+
+def draft_only():
+    return not store_ready() or (os.getenv('RENDER') == 'true' and
+                                 os.getenv('CONTACT_DELIVERY') != 'smtp')
+
+
 @app.route('/')
 def index():
-    return render_template('index.html', public_email=PUBLIC_EMAIL)
+    return render_template('index.html', public_email=PUBLIC_EMAIL, inbox=INBOX, draft=draft_only())
 
 PUBLIC_EMAIL = "gabriel@bmxii.org"
 INBOX = 'admin@bmxii.online'
@@ -133,6 +142,8 @@ def contact():
             return redirect(url_for('received'), 303)
         return render_template('index.html', public_email=PUBLIC_EMAIL, result=text), code
 
+    if draft_only():
+        return reply(f'Online submission unavailable. Please email {INBOX} directly.', 503)
     data = request.get_json(silent=True) if request.is_json else request.form
     if not isinstance(data, dict) or data.get('website'):
         return reply('Invalid request.', 400)
@@ -181,7 +192,7 @@ def received():
 @app.route('/admin/messages', methods=['GET', 'POST'])
 def admin_messages():
     password = os.getenv('ADMIN_PASSWORD')
-    if not password or not app.secret_key:
+    if not store_ready() or not password or not app.secret_key:
         abort(404)
     if request.method == 'POST':
         if not secrets.compare_digest(request.form.get('password', '').encode(), password.encode()):

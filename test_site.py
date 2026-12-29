@@ -78,3 +78,14 @@ class WebsiteTest(unittest.TestCase):
         secure.return_value.quit.side_effect = smtplib.SMTPServerDisconnected()
         notify(data)
         starttls.assert_not_called()
+
+    @patch.dict(os.environ, RENDER='true', CONTACT_STORE_READY='0', CONTACT_DELIVERY='smtp')
+    def test_offline_contact(self):
+        client = app.test_client()
+        self.assertIn('data-inbox="admin@bmxii.online"', client.get('/').get_data(as_text=True))
+        self.assertEqual(client.post('/api/contact', json={}).status_code, 503)
+        self.assertEqual(client.get('/admin/messages').status_code, 404)
+        os.environ.update(CONTACT_STORE_READY='1', CONTACT_DELIVERY='')
+        self.assertIn('Open email draft', client.get('/').get_data(as_text=True))
+        os.environ['CONTACT_DELIVERY'] = 'smtp'
+        self.assertIn('Send inquiry', client.get('/').get_data(as_text=True))

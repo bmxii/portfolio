@@ -1,4 +1,4 @@
-"""Apply the website migrations once before Render starts serving requests."""
+"""Keep the public site available if the persistent contact store is offline."""
 import os
 import subprocess
 import sys
@@ -7,7 +7,16 @@ import sys
 def on_starting(server):
     if os.environ.get("RENDER") != "true":
         return
-    if not os.environ.get("DATABASE_URL") or os.environ["DATABASE_URL"].startswith("sqlite"):
-        raise RuntimeError("Set a persistent DATABASE_URL before deploying to Render.")
-    server.log.info("Checking BmXII contact schema before starting workers")
-    subprocess.run([sys.executable, "-m", "flask", "--app", "app", "db", "upgrade"], check=True)
+    os.environ["CONTACT_STORE_READY"] = "0"
+    url = os.getenv("DATABASE_URL", "")
+    if not url.startswith(("postgresql://", "postgresql+psycopg://", "postgresql+psycopg2://")):
+        server.log.error("Persistent PostgreSQL configuration missing. Using email drafts.")
+        return
+    try:
+        subprocess.run([sys.executable, "-m", "flask", "--app", "app", "db", "upgrade"],
+                       env=dict(os.environ, PGCONNECT_TIMEOUT="6"), check=True, timeout=25)
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+        server.log.error("Contact schema unavailable. Using email drafts until restart.")
+        return
+    os.environ["CONTACT_STORE_READY"] = "1"
+    server.log.info("Contact schema ready")

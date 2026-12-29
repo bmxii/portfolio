@@ -8,7 +8,7 @@
 <meta name="description" content="Explore Boardman12’s work in architecture, sustainable energy and resources, neural network research, software and application development.">
 <link rel="canonical" href="https://bmxii.org/">
 <link rel="stylesheet" href="/static/style.css?v=6">
-<script defer src="/static/main.js?v=5"></script>
+<script defer src="/static/main.js?v=6"></script>
 </head>
 <body id="home">
 <header><a class="brand" href="#home" aria-label="BmXII home"><img src="/static/brand/bmxii.svg" width="128" height="32" alt="BMXII"></a>
@@ -42,7 +42,8 @@
 <p>Tell us what you want to build, research or improve. We’ll use your details to respond to your inquiry.</p>
 <address><a href="mailto:{{ public_email }}">{{ public_email }} ↗</a>
 <a href="https://wa.me/2347049809484">WhatsApp ↗</a></address></div>
-<form id="contactForm" action="/api/contact" method="post">
+<form id="contactForm" action="/api/contact" method="post"{% if draft %} data-inbox="{{ inbox }}"{% endif %}>
+{% if draft %}<p class="wide">Prepare an email to <a href="mailto:{{ inbox }}">{{ inbox }}</a>. Review it in your email app and press Send there. This page won’t save your details.</p>{% endif %}
 <input type="text" name="website" tabindex="-1" autocomplete="off" hidden>
 <label>Full name<input name="name" autocomplete="name" minlength="2" maxlength="120" required></label>
 <label>Email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
@@ -51,7 +52,7 @@
 <label class="wide">Project focus (optional)<select name="service"><option value="">Choose a service</option>
 <option>Residential architecture</option><option>Sustainable energy and resources</option><option>Neural network research</option><option>Software and application development</option><option>Building controls</option><option>Integrated design</option><option>Other</option></select></label>
 <label class="wide">Project details<textarea name="message" rows="5" minlength="10" maxlength="5000" required placeholder="What would you like to build or improve?"></textarea></label>
-<button class="action wide" type="submit">Send inquiry <span>↗</span></button>
+<button class="action wide" type="submit"{% if draft %} disabled{% endif %}>{{ 'Open email draft' if draft else 'Send inquiry' }} <span>↗</span></button>
 <p role="status" class="wide" tabindex="-1">{{ result|default('') }}</p>
 </form></section>
 </main>
