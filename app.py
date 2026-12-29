@@ -3,6 +3,7 @@ import re
 import smtplib
 import ssl
 import secrets
+import google_mail
 from email.message import EmailMessage
 from dotenv import load_dotenv
 from flask import abort, redirect, session, url_for
@@ -52,6 +53,8 @@ def store_ready():
 
 
 def draft_only():
+    if os.getenv('CONTACT_DELIVERY') == 'google':
+        return not google_mail.enabled()
     return not store_ready() or (os.getenv('RENDER') == 'true' and
                                  os.getenv('CONTACT_DELIVERY') != 'smtp')
 
@@ -160,6 +163,14 @@ def contact():
         return reply('Please enter a valid email address.', 400)
     if len(values['message']) < 10:
         return reply('Please include at least 10 characters about your project.', 400)
+    if google_mail.enabled():
+        reference = secrets.token_hex(5)
+        try:
+            if google_mail.submit(values, reference):
+                return reply('Thank you. Your inquiry was sent to BmXII.')
+        except Exception as exc:
+            app.logger.warning('Google relay %s unconfirmed (%s)', reference, type(exc).__name__)
+        return reply(f'We couldn’t confirm delivery. Please contact {INBOX} directly with reference {reference}.', 503)
     try:
         db.session.add(Message(**values))
         db.session.commit()

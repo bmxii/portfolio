@@ -9,3 +9,9 @@
 ## Production email fallback
 
 On Render the site opens an email draft to admin@bmxii.online until persistent PostgreSQL migrations succeed and CONTACT_DELIVERY=smtp is explicitly enabled on an SMTP-capable instance with verified credentials. Without both conditions, contact POST requests return 503. The visitor sends the inquiry in their mail client. No draft is saved by the website.
+
+## Google mail delivery on free Render
+
+Use the private Google Apps Script project owned by admin@bmxii.online. Paste Contact.gs into Code.gs and set CONTACT_RELAY_KEY in Project Settings → Script Properties to a fresh random secret of at least 40 characters. Never put this value in source or chat. Deploy as a web app executing as the owner, accessible to Anyone so Render can POST. The script checks its private key before sending to the fixed business address. If the organization prohibits this access, keep the current draft mode.
+
+On the bmxii-portfolio service, set CONTACT_RELAY_URL to the Google deployment /exec URL, CONTACT_RELAY_KEY to the same private value and CONTACT_DELIVERY to google. Save and deploy together. Google mode sends directly through MailApp, bypassing database storage. If delivery is unconfirmed the form preserves its contents. Remove CONTACT_DELIVERY to restore visitor-sent drafts. Confirm email receipt and local sync with an authorized test.

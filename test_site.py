@@ -89,3 +89,23 @@ class WebsiteTest(unittest.TestCase):
         self.assertIn('Open email draft', client.get('/').get_data(as_text=True))
         os.environ['CONTACT_DELIVERY'] = 'smtp'
         self.assertIn('Send inquiry', client.get('/').get_data(as_text=True))
+
+    @patch.dict(os.environ, RENDER='true', CONTACT_STORE_READY='0', CONTACT_DELIVERY='google',
+                CONTACT_RELAY_URL='https://script.google.com/macros/s/example/exec',
+                CONTACT_RELAY_KEY='x'*48)
+    @patch('google_mail.requests.get')
+    @patch('google_mail.requests.post')
+    def test_google(self, post, get):
+        client = app.test_client()
+        data = dict(name='Local test', email='test@example.org', message='Example inquiry')
+        post.return_value.status_code = 302
+        post.return_value.headers = {'Location':'https://script.googleusercontent.com/macros/echo?id=1'}
+        get.return_value.status_code = 200
+        get.return_value.json.side_effect = lambda: {'accepted': post.call_args.kwargs['json']['reference']}
+        self.assertTrue(client.post('/api/contact',json=data).json['success'])
+        self.assertNotIn('json', get.call_args.kwargs)
+        post.return_value.headers = {'Location':'https://example.org'}
+        self.assertEqual(client.post('/api/contact',json=data).status_code,503)
+        get.assert_called_once()
+        os.environ['CONTACT_RELAY_KEY']=''
+        self.assertIn('Open email draft',client.get('/').get_data(as_text=True))
