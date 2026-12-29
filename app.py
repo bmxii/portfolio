@@ -1,0 +1,201 @@
+import os
+import re
+import smtplib
+import ssl
+import secrets
+from email.message import EmailMessage
+from dotenv import load_dotenv
+from flask import abort, redirect, session, url_for
+from sqlalchemy.exc import SQLAlchemyError
+
+from datetime import datetime, timezone
+from flask import Flask, render_template, request, jsonify
+from flask_sqlalchemy import SQLAlchemy
+from flask_migrate import Migrate
+
+load_dotenv()
+
+# Configure app for SQLAlchemy with environment-based database URL
+app = Flask(__name__)
+app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL', 'sqlite:///messages.db')
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+
+app.config.update(
+    MAX_CONTENT_LENGTH=65536,
+    SECRET_KEY=os.getenv('FLASK_SECRET_KEY'),
+    SESSION_COOKIE_SECURE=True,
+    SESSION_COOKIE_SAMESITE='Strict',
+    SQLALCHEMY_ENGINE_OPTIONS={'hide_parameters': True, 'pool_pre_ping': True},
+)
+db = SQLAlchemy(app)
+migrate = Migrate(app, db)
+
+# Message model for storing contact form submissions
+class Message(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(120), nullable=False)
+    email = db.Column(db.String(120), nullable=False)
+    phone = db.Column(db.String(40))
+    organization = db.Column(db.String(200))
+    service = db.Column(db.String(120))
+    message = db.Column(db.Text, nullable=False)
+    timestamp = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
+
+@app.get('/favicon.ico')
+def favicon():
+    return app.send_static_file('brand/favicon.ico')
+
+
+@app.route('/')
+def index():
+    return render_template('index.html', public_email=PUBLIC_EMAIL)
+
+PUBLIC_EMAIL = "gabriel@bmxii.org"
+INBOX = 'admin@bmxii.online'
+
+
+def notify(values, *, progress=None, reference=None):
+    """Notify the business only. Never use visitor input as the recipient."""
+    host = os.getenv('SMTP_HOST')
+    sender = os.getenv('CONTACT_FROM')
+    if not host or not sender:
+        app.logger.warning('Contact email disabled. Inquiry stored in admin inbox.')
+        return False
+    reference = reference or secrets.token_hex(5)
+    mail = EmailMessage()
+    mail['Subject'] = f'New BmXII project inquiry [{reference}]'
+    mail['From'] = sender
+    mail['To'] = INBOX
+    mail['Reply-To'] = values['email']
+    details = [f'{key.title()}: {value}' for key, value in values.items()
+               if key != 'message' and value]
+    mail.set_content('\n'.join(['BmXII website inquiry', '', *details, '', 'Message', values['message']]))
+    port = int(os.getenv('SMTP_PORT') or 587)
+    ports = [port]
+    if host == 'smtp.gmail.com' and port in (465, 587):
+        ports.append(587 if port == 465 else 465)
+    context = ssl.create_default_context()
+    for candidate in ports:
+        smtp = None
+        can_retry = True
+        try:
+            if progress:
+                progress(f'Connecting securely on port {candidate}…')
+            if candidate == 465:
+                smtp = smtplib.SMTP_SSL(host, candidate, timeout=20, context=context)
+            else:
+                smtp = smtplib.SMTP(host, candidate, timeout=20)
+                smtp.starttls(context=context)
+            if os.getenv('SMTP_USER'):
+                if progress:
+                    progress('Signing in…')
+                user = os.environ['SMTP_USER']
+                password = app.config.get('SMTP_PASSWORD') or os.environ['SMTP_PASSWORD']
+                if host == 'smtp.gmail.com':
+                    # Preserve the first SMTP reply. login() can try another
+                    # mechanism after rejection and lose the original error.
+                    smtp.ehlo()
+                    if 'PLAIN' not in smtp.esmtp_features.get('auth', '').split():
+                        raise smtplib.SMTPNotSupportedError('No compatible sign-in method')
+                    can_retry = False
+                    smtp.auth('PLAIN', lambda challenge=None: f'\0{user}\0{password}')
+                else:
+                    smtp.login(user, password)
+            if progress:
+                progress('Submitting message…')
+            # A lost response after DATA can mean acceptance. Never retry submission.
+            can_retry = False
+            smtp.send_message(mail)
+            try:
+                smtp.quit()
+            except OSError:
+                pass  # The server already acknowledged the message.
+            return True
+        except (smtplib.SMTPServerDisconnected, TimeoutError, ConnectionError):
+            if not can_retry or candidate == ports[-1]:
+                raise
+            if progress:
+                progress('Disconnected before submission. Trying the other secure port.')
+        finally:
+            if smtp is not None:
+                smtp.close()
+
+
+@app.post('/api/contact')
+def contact():
+    def reply(text, code=200):
+        if request.is_json:
+            if code == 200:
+                return jsonify(success=True, message=text)
+            return jsonify(error=text), code
+        if code == 200:
+            return redirect(url_for('received'), 303)
+        return render_template('index.html', public_email=PUBLIC_EMAIL, result=text), code
+
+    data = request.get_json(silent=True) if request.is_json else request.form
+    if not isinstance(data, dict) or data.get('website'):
+        return reply('Invalid request.', 400)
+    values = {}
+    for key, limit in [('name', 120), ('email', 120), ('phone', 40),
+                       ('organization', 200), ('service', 120), ('message', 5000)]:
+        raw = data.get(key, '')
+        if not isinstance(raw, str) or len(raw.strip()) > limit or '\x00' in raw:
+            return reply(f'Check the {key} field. Maximum length is {limit}.', 400)
+        values[key] = raw.strip()
+    if len(values['name']) < 2:
+        return reply('Please enter your full name.', 400)
+    if not re.fullmatch(r"[A-Za-z0-9_.+'%-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+", values['email']):
+        return reply('Please enter a valid email address.', 400)
+    if len(values['message']) < 10:
+        return reply('Please include at least 10 characters about your project.', 400)
+    try:
+        db.session.add(Message(**values))
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        app.logger.error('Inquiry storage failed. Check connectivity and migrations.')
+        return reply(f'We couldn’t save this inquiry. Please email {PUBLIC_EMAIL}.', 503)
+    reference = secrets.token_hex(5)
+    try:
+        accepted = notify(values, reference=reference)
+    except Exception as exc:
+        accepted = False
+        app.logger.error('Inquiry %s saved. SMTP unconfirmed (%s, code %s).',
+                         reference, type(exc).__name__, getattr(exc, 'smtp_code', '-'))
+    if not accepted:
+        text = (f'Your inquiry was saved, but we couldn’t confirm the email notification. '
+                f'For direct contact, email {PUBLIC_EMAIL}. Please don’t submit the form again.')
+        if request.is_json:
+            return jsonify(success=True, notification='unconfirmed', message=text)
+        return text, 200
+    app.logger.info('Inquiry %s accepted by SMTP server.', reference)
+    return reply('Thank you. We received your inquiry.')
+
+
+@app.get('/received')
+def received():
+    return '<p>Thank you. We received your inquiry.</p><a href="/">Return to BmXII</a>'
+
+
+@app.route('/admin/messages', methods=['GET', 'POST'])
+def admin_messages():
+    password = os.getenv('ADMIN_PASSWORD')
+    if not password or not app.secret_key:
+        abort(404)
+    if request.method == 'POST':
+        if not secrets.compare_digest(request.form.get('password', '').encode(), password.encode()):
+            abort(403)
+        session.clear()
+        session['admin_logged_in'] = True
+        return redirect(url_for('admin_messages'))
+    if not session.get('admin_logged_in'):
+        return '<form method="post"><label>Admin password <input type="password" name="password" required></label><button>Sign in</button></form>'
+    messages = Message.query.order_by(Message.timestamp.desc()).all()
+    return render_template('admin_messages.html', messages=messages, show_logout=True), 200, {'Cache-Control': 'no-store'}
+
+
+@app.post('/admin/logout')
+def admin_logout():
+    session.clear()
+    return redirect(url_for('index'))

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 100" width="400" height="100" role="img" aria-label="BMXII">
+  <title>BMXII</title>
+  <defs>
+    <linearGradient id="silver" x2="0.15" y2="1">
+      <stop stop-color="#f9fff4"/><stop offset=".35" stop-color="#cfe5dd"/>
+      <stop offset=".65" stop-color="#f7f8e9"/><stop offset="1" stop-color="#b1cfca"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="1" y2=".25">
+      <stop stop-color="#70b4bb"/><stop offset=".6" stop-color="#e2efe3"/><stop offset="1" stop-color="#e6cba2"/>
+    </linearGradient>
+    <path id="letters" fill-rule="evenodd" d="
+      M2 1H70V12H82V44H70V56H82V88H70V97H2V78H12V20H2Z
+      M33 20H60V40H33Z M33 59H60V78H33Z
+      M94 97V1H121V14H131V27H141V14H151V1H178V97H157V42H146V59H126V42H115V97Z
+      M190 1H210V14H220V27H230V38H236V27H246V14H256V1H276V20H263V32H252V44H241V54H252V66H263V78H276V97H256V84H246V71H236V60H230V71H220V84H210V97H190V78H203V66H214V54H225V44H214V32H203V20H190Z
+      M288 1H337V20H323V78H337V97H288V78H302V20H288Z
+      M349 1H398V20H384V78H398V97H349V78H363V20H349Z"/>
+  </defs>
+  <use xlink:href="#letters" transform="translate(-1 2)" fill="#426f70"/>
+  <use xlink:href="#letters" stroke="url(#edge)" stroke-width="1.5" fill="url(#silver)"/>
+</svg>
