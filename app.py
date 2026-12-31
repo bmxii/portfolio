@@ -229,6 +229,11 @@ def newsletter(action):
     return response
 
 
+@app.get('/privacy')
+def privacy():
+    return render_template('privacy.html')
+
+
 @app.get('/received')
 def received():
     return '<p>Thank you. We received your inquiry.</p><a href="/">Return to BmXII</a>'

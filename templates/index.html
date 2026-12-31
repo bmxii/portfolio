@@ -52,6 +52,7 @@
 <label class="wide">Project focus (optional)<select name="service"><option value="">Choose a service</option>
 <option>Residential architecture</option><option>Sustainable energy and resources</option><option>Neural network research</option><option>Software and application development</option><option>Building controls</option><option>Integrated design</option><option>Other</option></select></label>
 <label class="wide">Project details<textarea name="message" rows="5" minlength="10" maxlength="5000" required placeholder="What would you like to build or improve?"></textarea></label>
+<p class="wide">Read our <a href="{{ url_for('privacy') }}">privacy notice</a> to understand how we use your inquiry details and your choices.</p>
 {% if newsletter_enabled %}
 <label class="newsletter-consent wide"><input type="checkbox" name="newsletter" value="on"><span>Subscribe to <strong>BmXII HOT Updates</strong> by email (optional). Confirm your subscription by email; unsubscribe at any time. This does not affect your inquiry.</span></label>
 {% endif %}
@@ -59,5 +60,5 @@
 <p role="status" class="wide" tabindex="-1">{{ result|default('') }}</p>
 </form></section>
 </main>
-<footer>© Boardman12 &nbsp; / &nbsp; BmXII <a href="#home">Back to top ↑</a></footer>
+<footer>© Boardman12 &nbsp; / &nbsp; BmXII <a href="{{ url_for('privacy') }}">Privacy notice</a> <a href="#home">Back to top ↑</a></footer>
 </body></html>
