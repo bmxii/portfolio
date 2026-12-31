@@ -23,7 +23,7 @@ class LabTest(unittest.TestCase):
     def test_lab_content_and_assets(self):
         page=self.client.get('/lab')
         self.assertEqual(page.status_code,200)
-        for marker in ('Ongoing Projects Live', 'id="ongoing"', 'id="research"',
+        for marker in ('Ongoing Projects Live', 'id="ongoing"', 'id="research"', 'Applied AI &amp; neural networks', '/services/ai-integration',
                        'BMXII Lab · Workspace visualization', 'electrical research, analysis and hardware prototyping', 'Reference photograph · rooftop solar design study',
                        'Pre-launch', 'CLOSED ALPHA', 'href="/#consultation"',
                        'href="/projects/secxion"', 'href="/projects/in-to-in"', 'href="/projects/halt-shelter"'):

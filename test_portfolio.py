@@ -17,7 +17,7 @@ class PortfolioPagesTest(unittest.TestCase):
                        'name="newsletter" value="on"', 'action="/api/contact"',
                        'Smart building security systems', 'Evolving Architecture',
                        '/projects/secxion', '/projects/halt-shelter', '/projects/in-to-in',
-                       '/services/software-development', '/services/e-architecture'):
+                       '/services/software-development', '/services/e-architecture', '/services/ai-integration'):
             self.assertIn(marker, home)
         self.assertNotIn('name="newsletter" value="on" checked', home)
         invalid = self.client.post('/api/contact', json={})
@@ -41,7 +41,7 @@ class PortfolioPagesTest(unittest.TestCase):
         self.assertEqual(self.client.get('/projects/nonexistent').status_code, 404)
 
     def test_services(self):
-        for slug in ('software-development', 'e-architecture'):
+        for slug in ('software-development', 'e-architecture', 'ai-integration'):
             page = self.client.get('/services/' + slug)
             self.assertEqual(page.status_code, 200)
             text = page.get_data(as_text=True)

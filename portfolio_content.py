@@ -55,13 +55,13 @@ PROJECTS = {
 
 SERVICES = {
     "software-development": {
-        "title": "Software & mobile application development",
+        "title": "Software & cross-platform application development",
         "short": "Software development",
-        "intro": "From the first concept to a working digital product. BmXII brings interface design, full-stack web development and mobile application development together around your project requirements.",
+        "intro": "BmXII delivers full-stack web, desktop and mobile application development, combining interface design, secure backends, AI integration and deployment preparation around your project requirements.",
         "areas": [
             ("Web platforms", "Responsive websites, business applications and web interfaces designed around clear user journeys."),
-            ("Mobile applications", "Mobile-first application design, prototypes, Android and iOS development, and testing scoped to the product."),
-            ("Backend & integration", "Application architecture, API development and integration planning for the systems behind the interface."),
+            ("Desktop & mobile applications", "Cross-platform application design and development for desktop, Android and iOS, with testing scoped to the product."),
+            ("Backend & integration", "Application architecture, API development and integration for the systems behind the interface, including AI models and intelligent automation where appropriate."),
             ("Delivery & support", "Testing, deployment preparation, documentation and handover, with ongoing support agreed in the project scope."),
         ],
         "deliverables": ["Scoped requirements and development proposal", "User experience and interface design", "Working prototype or application within agreed scope", "Testing, delivery and handover documentation, as agreed"],
@@ -69,15 +69,30 @@ SERVICES = {
         "callout": "Have a website or application idea to discuss? Tell us the problem you want to solve, your intended users and your timeline.",
         "scope_note": "Project capabilities and timelines are agreed individually. Portfolio entries describe development work and their current stages; they are not offers of the underlying products or services.",
     },
+    "ai-integration": {
+        "title": "AI integration & intelligent automation",
+        "short": "AI integration",
+        "intro": "Build useful AI into the systems your organization already relies on. BmXII scopes and develops AI-assisted applications, data solutions and intelligent workflows around measurable business and research requirements.",
+        "areas": [
+            ("AI-powered application features", "Integrate conversational interfaces, knowledge assistants, document analysis and language-model APIs into web, desktop and mobile applications, with access and data controls suited to the project."),
+            ("Intelligent workflow automation", "Design human-reviewed tools for document processing, information extraction, triage, summarization and repetitive operational tasks."),
+            ("Predictive analytics & neural networks", "Evaluate suitable models for forecasting, classification, pattern recognition and anomaly detection, including research applications in energy demand and building performance."),
+            ("Model integration, evaluation & oversight", "Select and integrate suitable AI services or models, define acceptance criteria, test output quality and reliability, protect sensitive data and establish review and fallback procedures."),
+        ],
+        "deliverables": ["AI use-case assessment and integration plan", "Scoped prototype or working integration within agreed requirements", "Evaluation criteria, testing and data-handling documentation", "Deployment preparation, human review controls and handover as agreed"],
+        "projects": [],
+        "callout": "Ready to integrate AI into your business or research programme? Share your workflow, data requirements and expected outcomes.",
+        "scope_note": "AI integration is scoped to the available data, privacy and security requirements, expected performance and human oversight. Models are evaluated before operational use; results and capabilities are not guaranteed independently of testing.",
+    },
     "e-architecture": {
         "title": "E-Architecture™ | Evolving Architecture",
         "short": "E-Architecture™",
-        "intro": "Engineering-led project delivery integrating architecture, sustainable energy, intelligent building controls and advanced security technology from design requirements through scoped implementation and handover.",
+        "intro": "Engineering-led project delivery integrating architecture, sustainable energy, AI-enabled analytics, intelligent building controls and advanced security technology from design requirements through scoped implementation and handover.",
         "areas": [
             ("Architecture & building systems", "Develop coordinated architectural and building-system designs around site conditions, occupants, airflow, daylight and operational requirements."),
             ("Sustainable energy & resources", "Assess demand, specify renewable energy and essential-load backup strategies, and plan efficient use of water and materials."),
             ("Smart building security", "Integrate access control, intrusion detection and privacy-conscious monitoring into coordinated building and intelligent control designs."),
-            ("Intelligent technology & research", "Develop and evaluate intelligent control concepts, building data interfaces and neural-network research applications for monitoring environmental and energy performance."),
+            ("Applied AI & intelligent building systems", "Develop and evaluate AI-enabled analytics, predictive energy demand models, anomaly detection and data interfaces for monitoring environmental and energy performance. Critical controls require appropriate engineering validation and oversight."),
         ],
         "deliverables": ["Project requirements and coordinated design brief", "Architectural and building systems plans within the agreed scope", "Energy, security and smart-control requirements and system design", "Implementation, testing and handover documentation as agreed"],
         "projects": [],

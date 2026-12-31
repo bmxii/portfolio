@@ -178,7 +178,7 @@ LAB_AREAS = (
     'Energy systems and Secunit research',
     'Blockchain, Electrical Hashes and NFT research',
     'Software and application development',
-    'AI, neural networks and data analysis',
+    'AI integration, neural networks and data analysis',
     'Other interdisciplinary research',
 )
 
