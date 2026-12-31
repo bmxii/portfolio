@@ -2,10 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BMXII Lab | Research, E-Architecture™ &amp; Ongoing Projects Live</title>
 {% include 'brand-icons.html' %}
-<meta name="description" content="Explore BMXII Lab's research directions in E-Architecture, energy, intelligent systems and software, including applied AI, neural networks, blockchain and Secunit energy research, ongoing projects, and requests to collaborate or join the Lab.">
-<link rel="canonical" href="https://bmxii.org/lab">
+{% from '_seo.html' import metadata with context %}
+{{ metadata('BMXII Lab | Applied AI, Energy & Engineering Research', 'Explore BmXII Lab research in E-Architecture, energy systems, applied AI and software, ongoing projects and opportunities to collaborate.', url_for('lab')) }}
 <link rel="stylesheet" href="/static/style.css?v=13">
 <script defer src="/static/lab-request.js?v=1"></script>
 </head>

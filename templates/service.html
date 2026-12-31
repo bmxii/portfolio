@@ -2,10 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ service.title }} | BmXII</title>
 {% include 'brand-icons.html' %}
-<meta name="description" content="{{ service.intro }}">
-<link rel="canonical" href="https://bmxii.org{{ url_for('service_detail', slug=slug) }}">
+{% from '_seo.html' import metadata with context %}
+{{ metadata(service.title ~ ' | BmXII', service.seo_description, url_for('service_detail', slug=slug)) }}
 <link rel="stylesheet" href="/static/style.css?v=13">
 </head>
 <body id="home">

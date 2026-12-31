@@ -3,6 +3,7 @@ import re
 import smtplib
 import ssl
 import secrets
+from xml.etree import ElementTree as ET
 import google_mail
 from portfolio_content import PROJECTS, SERVICES, PROCESS
 from email.message import EmailMessage
@@ -11,7 +12,7 @@ from flask import abort, g, redirect, session, url_for
 from sqlalchemy.exc import SQLAlchemyError
 
 from datetime import datetime, timezone
-from flask import Flask, render_template, request, jsonify, make_response
+from flask import Flask, Response, render_template, request, jsonify, make_response
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 
@@ -34,6 +35,8 @@ app.config.update(
 )
 db = SQLAlchemy(app)
 migrate = Migrate(app, db)
+PUBLIC_SITE_URL = "https://bmxii.org"
+app.jinja_env.globals["PUBLIC_SITE_URL"] = PUBLIC_SITE_URL
 
 
 @app.before_request
@@ -67,9 +70,31 @@ def protect_response(response):
         response.headers.setdefault('Cache-Control', 'no-cache')
     if request.path.startswith(('/admin/', '/newsletter/', '/api/')) or request.method not in ('GET', 'HEAD'):
         response.headers['Cache-Control'] = 'no-store'
-    if request.path.startswith('/admin/'):
+    if request.path.startswith(('/admin/', '/api/', '/newsletter/')) or request.path in ('/received', '/healthz'):
         response.headers['X-Robots-Tag'] = 'noindex, nofollow'
     return response
+
+
+@app.get('/robots.txt')
+def robots():
+    return Response(
+        f"User-agent: *\nAllow: /\nSitemap: {PUBLIC_SITE_URL}/sitemap.xml\n",
+        mimetype='text/plain')
+
+
+@app.get('/sitemap.xml')
+def sitemap():
+    # Derive public content URLs from the catalogs used by the routes.
+    # Do not enumerate action, staff, or API endpoints.
+    paths = [url_for('index'), url_for('lab')]
+    paths.extend(url_for('service_detail', slug=slug) for slug in SERVICES)
+    paths.extend(url_for('project_detail', slug=slug) for slug in PROJECTS)
+    paths.append(url_for('privacy'))
+    root = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+    for path in paths:
+        ET.SubElement(ET.SubElement(root, 'url'), 'loc').text = PUBLIC_SITE_URL + path
+    return Response(ET.tostring(root, encoding='utf-8', xml_declaration=True),
+                    mimetype='application/xml')
 
 
 @app.get('/healthz')

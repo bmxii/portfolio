@@ -57,6 +57,7 @@ SERVICES = {
     "software-development": {
         "title": "Software & cross-platform application development",
         "short": "Software development",
+        "seo_description": "Full-stack websites, web, desktop and mobile applications, APIs and integration. BmXII develops and tests software to agreed project requirements.",
         "intro": "BmXII delivers full-stack web, desktop and mobile application development, combining interface design, secure backends, AI integration and deployment preparation around your project requirements.",
         "areas": [
             ("Web platforms", "Responsive websites, business applications and web interfaces designed around clear user journeys."),
@@ -72,6 +73,7 @@ SERVICES = {
     "ai-integration": {
         "title": "AI integration & intelligent automation",
         "short": "AI integration",
+        "seo_description": "Integrate AI assistants, intelligent automation, predictive analytics and neural networks into business applications and research workflows with appropriate review.",
         "intro": "Build useful AI into the systems your organization already relies on. BmXII scopes and develops AI-assisted applications, data solutions and intelligent workflows around measurable business and research requirements.",
         "areas": [
             ("AI-powered application features", "Integrate conversational interfaces, knowledge assistants, document analysis and language-model APIs into web, desktop and mobile applications, with access and data controls suited to the project."),
@@ -87,6 +89,7 @@ SERVICES = {
     "energy-power-systems": {
         "title": "Energy & power systems engineering",
         "short": "Energy & power systems",
+        "seo_description": "Solar PV, energy storage, electrical distribution and intelligent monitoring for residential, commercial, agricultural and industrial energy projects.",
         "intro": "Integrated energy solutions for residential, commercial, agricultural and industrial applications. BmXII coordinates energy assessment, system design, power integration and intelligent monitoring around defined project requirements.",
         "areas": [
             ("Solar PV & renewable energy", "Assess site conditions and demand, develop solar photovoltaic and hybrid renewable energy concepts, and define the design and installation scope for suitable applications."),
@@ -102,6 +105,7 @@ SERVICES = {
     "e-architecture": {
         "title": "E-Architecture™ | Evolving Architecture",
         "short": "E-Architecture™",
+        "seo_description": "Evolving Architecture combines coordinated building design, smart security, sustainable energy, AI analytics and intelligent controls for scoped projects.",
         "intro": "Engineering-led project delivery integrating architecture, sustainable energy, AI-enabled analytics, intelligent building controls and advanced security technology from design requirements through scoped implementation and handover.",
         "areas": [
             ("Architecture & building systems", "Develop coordinated architectural and building-system designs around site conditions, occupants, airflow, daylight and operational requirements."),

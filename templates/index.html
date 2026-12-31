@@ -3,10 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BmXII — Boardman12 | E-Architecture™, smart building security, energy and software</title>
 {% include 'brand-icons.html' %}
-<meta name="description" content="Boardman12 delivers integrated engineering, E-Architecture™ (Evolving Architecture), artificial intelligence integration, advanced building security, sustainable energy, research and cross-platform software development.">
-<link rel="canonical" href="https://bmxii.org/">
+{% from '_seo.html' import metadata with context %}
+{{ metadata('BmXII | Boardman12 E-Architecture™, Energy, AI & Software', 'Boardman12 develops integrated building, energy and power systems, AI solutions, websites and cross-platform applications for Nigerian and international clients.', url_for('index')) }}
+<script type="application/ld+json" nonce="{{ g.csp_nonce }}">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://bmxii.org/#organization",
+      "name": "BmXII",
+      "alternateName": "Boardman12",
+      "legalName": "Boardman12 E-Architecture Bmxii Lab",
+      "url": "https://bmxii.org/",
+      "logo": "https://bmxii.org/static/brand/bmxii.png",
+      "description": "Engineering, research and technology company integrating building systems, sustainable energy, artificial intelligence and software development."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://bmxii.org/#website",
+      "url": "https://bmxii.org/",
+      "name": "BmXII",
+      "alternateName": "Boardman12",
+      "publisher": {"@id": "https://bmxii.org/#organization"},
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
 <link rel="preload" as="image" type="image/webp" href="/static/hero.webp" fetchpriority="high">
 <link rel="stylesheet" href="/static/style.css?v=13">
 <script defer src="/static/main.js?v=6"></script>

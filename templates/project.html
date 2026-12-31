@@ -2,10 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ project.name }} | BmXII Selected Projects</title>
 {% include 'brand-icons.html' %}
-<meta name="description" content="{{ project.summary }}">
-<link rel="canonical" href="https://bmxii.org{{ url_for('project_detail', slug=slug) }}">
+{% from '_seo.html' import metadata with context %}
+{{ metadata(project.name ~ ' | ' ~ project.kind ~ ' | BmXII', project.summary ~ ' ' ~ project.status ~ '.', url_for('project_detail', slug=slug), url_for('static', filename='projects/' ~ project.image), project.alt, 1240, 852) }}
 <link rel="stylesheet" href="/static/style.css?v=13">
 </head>
 <body id="home">
