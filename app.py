@@ -4,6 +4,7 @@ import smtplib
 import ssl
 import secrets
 import google_mail
+from portfolio_content import PROJECTS, SERVICES, PROCESS
 from email.message import EmailMessage
 from dotenv import load_dotenv
 from flask import abort, redirect, session, url_for
@@ -62,7 +63,26 @@ def draft_only():
 @app.route('/')
 def index():
     return render_template('index.html', public_email=PUBLIC_EMAIL, inbox=INBOX,
-                           draft=draft_only(), newsletter_enabled=newsletter_enabled())
+                           draft=draft_only(), newsletter_enabled=newsletter_enabled(),
+                           selected_projects=list(PROJECTS.items()), process=PROCESS)
+
+
+@app.get('/projects/<slug>')
+def project_detail(slug):
+    project = PROJECTS.get(slug)
+    if project is None:
+        abort(404)
+    return render_template('project.html', project=project, slug=slug)
+
+
+@app.get('/services/<slug>')
+def service_detail(slug):
+    service = SERVICES.get(slug)
+    if service is None:
+        abort(404)
+    selected_projects = [(key, PROJECTS[key]) for key in service['projects']]
+    return render_template('service.html', service=service, slug=slug,
+                           selected_projects=selected_projects)
 
 
 def newsletter_enabled():
@@ -150,7 +170,8 @@ def contact():
         if code == 200:
             return redirect(url_for('received'), 303)
         return render_template('index.html', public_email=PUBLIC_EMAIL, inbox=INBOX,
-                               draft=draft_only(), newsletter_enabled=newsletter_enabled(), result=text), code
+                               draft=draft_only(), newsletter_enabled=newsletter_enabled(), result=text,
+                               selected_projects=list(PROJECTS.items()), process=PROCESS), code
 
     if draft_only():
         return reply(f'Online submission unavailable. Please email {INBOX} directly.', 503)

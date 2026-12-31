@@ -1,0 +1,14 @@
+<div class="project-grid">
+{% for slug, project in selected_projects %}
+<article class="project-card">
+  <a class="project-image" href="{{ url_for('project_detail', slug=slug) }}" aria-label="View {{ project.name }} case study"><img src="{{ url_for('static', filename='projects/' + project.image) }}" width="1240" height="852" loading="lazy" alt="{{ project.alt }}"></a>
+  <div class="project-body">
+    <small class="project-status">{{ project.status }}</small>
+    <h3>{{ project.name }}</h3>
+    <p class="project-kind">{{ project.kind }}</p>
+    <p>{{ project.summary }}</p>
+    <a class="text-link" href="{{ url_for('project_detail', slug=slug) }}">View project <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+{% endfor %}
+</div>

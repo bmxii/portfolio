@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ project.name }} | BmXII Selected Projects</title>
+{% include 'brand-icons.html' %}
+<meta name="description" content="{{ project.summary }}">
+<link rel="canonical" href="https://bmxii.org{{ url_for('project_detail', slug=slug) }}">
+<link rel="stylesheet" href="/static/style.css?v=8">
+</head>
+<body id="home">
+{% include '_site_header.html' %}
+<main>
+<section class="detail-hero"><a class="text-link detail-back" href="{{ url_for('index') }}#projects">← Selected projects</a>
+<div class="detail-heading"><div><small>{{ project.status }}</small><h1>{{ project.name }}</h1><p class="detail-lead">{{ project.summary }}</p></div><div class="detail-tag"><small>PROJECT TYPE</small><p>{{ project.kind }}</p><a class="action" href="{{ project.url }}" target="_blank" rel="noopener noreferrer">Visit project website <span>↗</span></a></div></div>
+</section>
+<section class="case-visual">
+<figure class="case-shot"><img src="{{ url_for('static', filename='projects/' + project.image) }}" width="1240" height="852" alt="{{ project.alt }}"><figcaption>{{ project.image_caption }}</figcaption></figure>
+{% if project.mobile %}<figure class="case-mobile"><img src="{{ url_for('static', filename='projects/' + project.mobile) }}" width="{{ project.mobile_width }}" height="1600" loading="lazy" alt="{{ project.mobile_alt }}"><figcaption>{{ project.mobile_caption }}</figcaption></figure>{% endif %}
+</section>
+<section class="case-content">
+<div class="columns">
+<article><small>01 / Challenge</small><h2>What the project addresses</h2><p>{{ project.problem }}</p></article>
+<article><small>02 / BmXII's contribution</small><h2>Our role</h2><p>{{ project.role }}</p></article>
+<article><small>03 / Deliverables</small><h2>Project scope</h2><ul>{% for item in project.deliverables %}<li>{{ item }}</li>{% endfor %}</ul></article>
+<article><small>04 / Current stage</small><h2>Status</h2><p>{{ project.outcome }}</p></article>
+</div>
+</section>
+<section class="detail-cta"><div><small>YOUR PROJECT</small><h2>Let's discuss what you need to build.</h2></div><a class="action" href="{{ url_for('index') }}#consultation">Discuss a project <span>↗</span></a></section>
+</main>
+{% include '_site_footer.html' %}
+</body>
+</html>
