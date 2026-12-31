@@ -41,7 +41,7 @@ class PortfolioPagesTest(unittest.TestCase):
         self.assertEqual(self.client.get('/projects/nonexistent').status_code, 404)
 
     def test_services(self):
-        for slug in ('software-development', 'e-architecture', 'ai-integration'):
+        for slug in ('software-development', 'e-architecture', 'ai-integration', 'energy-power-systems'):
             page = self.client.get('/services/' + slug)
             self.assertEqual(page.status_code, 200)
             text = page.get_data(as_text=True)

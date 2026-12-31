@@ -84,6 +84,21 @@ SERVICES = {
         "callout": "Ready to integrate AI into your business or research programme? Share your workflow, data requirements and expected outcomes.",
         "scope_note": "AI integration is scoped to the available data, privacy and security requirements, expected performance and human oversight. Models are evaluated before operational use; results and capabilities are not guaranteed independently of testing.",
     },
+    "energy-power-systems": {
+        "title": "Energy & power systems engineering",
+        "short": "Energy & power systems",
+        "intro": "Integrated energy solutions for residential, commercial, agricultural and industrial applications. BmXII coordinates energy assessment, system design, power integration and intelligent monitoring around defined project requirements.",
+        "areas": [
+            ("Solar PV & renewable energy", "Assess site conditions and demand, develop solar photovoltaic and hybrid renewable energy concepts, and define the design and installation scope for suitable applications."),
+            ("Energy storage & resilient power", "Plan inverter and battery energy-storage integration, essential-load backup, demand profiles and reliable power-system configurations with equipment and operational requirements defined for the project."),
+            ("Power distribution & intelligent controls", "Coordinate electrical distribution, switching, protection and control requirements, with appropriate technical assessments and specialist sign-off before installation or commissioning."),
+            ("AI-enabled energy management", "Integrate monitoring interfaces and evaluate predictive energy analytics, demand forecasting and anomaly detection to support operational efficiency. Critical functions require engineering validation and suitable oversight."),
+        ],
+        "deliverables": ["Site and load assessment with defined project requirements", "Energy feasibility, integrated system concept and equipment specification within scope", "Implementation, installation and commissioning plan as agreed", "Testing, documentation and handover within the approved project scope"],
+        "projects": [],
+        "callout": "Ready to discuss your next energy or power project? Share the application, site requirements, essential loads and intended operating conditions.",
+        "scope_note": "We establish the technical brief, project scope, safety requirements and applicable approvals before execution. Procurement, installation, commissioning, engineering sign-off and ongoing support are assigned within the agreed scope.",
+    },
     "e-architecture": {
         "title": "E-Architecture™ | Evolving Architecture",
         "short": "E-Architecture™",

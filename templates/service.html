@@ -6,19 +6,21 @@
 {% include 'brand-icons.html' %}
 <meta name="description" content="{{ service.intro }}">
 <link rel="canonical" href="https://bmxii.org{{ url_for('service_detail', slug=slug) }}">
-<link rel="stylesheet" href="/static/style.css?v=11">
+<link rel="stylesheet" href="/static/style.css?v=12">
 </head>
 <body id="home">
 {% include '_site_header.html' %}
 <main>
 <section class="detail-hero"><a class="text-link detail-back" href="{{ url_for('index') }}#solutions">← Services</a>
-<div class="detail-heading"><div><small>BOARDMAN12 / BMXII</small><h1>{{ service.title }}</h1><p class="detail-lead">{{ service.intro }}</p><a class="action" href="{{ url_for('index') }}#consultation">Discuss your project <span>↗</span></a></div>
+<div class="detail-heading"><div><small>BOARDMAN12 / BMXII</small><h1>{{ service.title }}</h1><p class="detail-lead">{{ service.intro }}</p><a class="action" href="{{ url_for('index') }}#consultation">Discuss your project <span>↗</span></a>{% if slug == "energy-power-systems" %}<a class="text-link energy-jump" href="#energy-systems">Explore system applications ↘</a>{% elif slug == "e-architecture" %}<a class="text-link energy-jump" href="{{ url_for('service_detail', slug='energy-power-systems') }}">Explore energy &amp; power systems ↗</a>{% endif %}</div>
 <div class="detail-tag"><small>SERVICE AREAS</small><p>Abuja, Lagos, Ogun State &amp; Oyo State, Nigeria<br>International engagements</p><small>PROJECT SCOPE</small><p>Tailored to your requirements</p></div></div></section>
 <section class="service-content"><small>01 / Capabilities</small><h2>What we can help you build</h2>
 <div class="columns">{% for title, description in service.areas %}<article><h3>{{ title }}</h3><p>{{ description }}</p></article>{% endfor %}</div></section>
 <section class="service-deliverables"><div><small>02 / Deliverables</small><h2>What to expect</h2><p>{{ service.scope_note }}</p></div><ul>{% for item in service.deliverables %}<li>{{ item }}</li>{% endfor %}</ul></section>
 {% if selected_projects %}<section class="projects-section"><small>03 / Related projects</small><h2>Our development work</h2>{% include '_project_cards.html' %}</section>{% elif slug == "e-architecture" %}
 <section class="service-example"><div><small>03 / Concept</small><h2>Integrated Building Systems</h2><p>Coordinate building design, renewable-energy systems and smart security through an integrated technical plan, with installation and commissioning scope defined before execution.</p></div><figure><img src="/static/section.svg" alt="Architectural solar roof concept study" width="600" height="450"><figcaption>Residential concept study · integrated systems</figcaption></figure></section>
+{% elif slug == "energy-power-systems" %}
+{% include "_energy_gallery.html" %}
 {% elif slug == "ai-integration" %}
 <section class="service-example"><div><small>03 / APPLIED RESEARCH</small><h2>From research to intelligent systems.</h2><p>Our Lab explores neural networks and applied AI across computing, energy analytics and connected building systems. Explore research-stage questions and collaborate with BMXII Lab.</p><a class="text-link" href="{{ url_for('lab') }}#ongoing">Explore current research ↗</a></div><figure><img src="{{ url_for('static', filename='lab/software.webp') }}" width="1200" height="797" alt="Reference photograph of software application development" loading="lazy"><figcaption>Software development · reference photograph</figcaption></figure></section>
 {% endif %}

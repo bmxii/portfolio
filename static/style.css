@@ -266,3 +266,20 @@ input[hidden]{display:none}
 @media(max-width:800px){.lab-programmes,.lab-collaboration{grid-template-columns:1fr}}
 
 .lab-programme .text-link+.text-link{margin-top:10px}
+
+/* Energy and power applications photography. */
+.energy-jump{display:inline-flex;margin-top:20px;color:var(--lime)}
+.energy-gallery{background:#0c201a;color:var(--paper)}
+.energy-gallery h2{font-size:clamp(38px,5.4vw,76px)}
+.energy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);margin:40px 0 26px}
+.energy-grid figure{align-self:stretch;min-width:0;max-width:none;width:100%;background:#15302a;border:1px solid #ffffff29;border-radius:7px;overflow:hidden;display:flex;flex-direction:column}
+.energy-grid .energy-feature{grid-column:1/-1}
+.energy-grid img{height:auto;width:100%;aspect-ratio:16/10;object-fit:cover;background:#0c201a}
+.energy-grid .energy-feature img{aspect-ratio:16/7;object-position:center 55%}
+.energy-grid .energy-portrait img{object-fit:contain}
+.energy-grid figcaption{font-family:inherit;letter-spacing:0;text-transform:none;font-size:clamp(15px,1.5vw,19px);font-weight:600;border-top:1px solid #ffffff29;padding:16px 20px;display:block;color:var(--paper)}
+.energy-credits{color:#d4e3d2;font-size:13px;margin:10px 0 25px}
+.energy-credits summary{cursor:pointer}
+.energy-credits p{max-width:85ch;line-height:1.6}
+.energy-credits a,.energy-gallery>.text-link{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){.energy-grid{grid-template-columns:1fr}.energy-grid .energy-feature{grid-column:auto}.energy-grid .energy-feature img{aspect-ratio:16/10}.energy-grid .energy-portrait img{aspect-ratio:4/5}.energy-grid figcaption{padding:13px 16px}}
