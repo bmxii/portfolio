@@ -82,3 +82,8 @@ figcaption{font-size:9px}
 }
 @media(max-width:520px){form{grid-template-columns:100%}small{font-size:10px}footer{font-size:13px}}
 input[hidden]{display:none}
+
+.newsletter-consent{display:flex;gap:12px;align-items:flex-start;line-height:1.5;color:var(--paper);padding:8px 0}
+.newsletter-consent input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--lime)}
+.newsletter-consent input:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.newsletter-consent strong{color:var(--lime)}

@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<title>BmXII HOT Updates</title><link rel="stylesheet" href="/static/style.css?v=7">
+<style>main{min-height:80vh;display:grid;place-items:center;padding:4vw}article{max-width:540px;width:100%;padding:clamp(22px,4vw,48px);border:1px solid #94f696;border-radius:12px}h1{font-size:clamp(30px,6vw,52px)}form{display:block;margin:28px 0}button.action{width:auto}a{color:#c2f486}</style></head><body>
+<main><article><small>Boardman12 / BmXII</small>
+{% if outcome == 'subscribed' %}<h1>You’re subscribed</h1><p>You confirmed your BmXII HOT Updates subscription.</p>
+{% if unsubscribe %}<p><a href="{{ url_for('newsletter',action='unsubscribe') }}#{{ unsubscribe }}">Unsubscribe at any time</a></p>{% endif %}
+{% elif outcome == 'unsubscribed' %}<h1>Unsubscribed</h1><p>You will no longer receive BmXII HOT Updates. Your project communications are unaffected.</p>
+{% elif outcome == 'invalid' %}<h1>Link unavailable</h1><p>The link is invalid, expired or already used. To subscribe, submit a new request at BmXII.org.</p>
+{% elif outcome == 'retry' %}<h1>Please try again</h1><p>We couldn't verify the request. Reopen the email link or contact admin@bmxii.online.</p>
+{% else %}<h1>{{ 'Confirm HOT Updates' if action=='confirm' else 'Unsubscribe from HOT Updates' }}</h1>
+<p>{{ 'Confirm below to receive occasional BmXII news and updates.' if action=='confirm' else 'Select Unsubscribe below to stop future HOT Updates.' }}</p>
+<form method="post" action="{{ url_for('newsletter',action=action) }}"><input type="hidden" name="token" id="token">
+<button id="submit-newsletter" class="action" type="submit" disabled>{{ 'Confirm subscription' if action=='confirm' else 'Unsubscribe' }}</button>
+<p id="link-status" role="status"></p></form>
+<noscript>Enable JavaScript to use this link, or contact admin@bmxii.online.</noscript>
+<script>
+(function(){ const token=location.hash.slice(1);const input=document.getElementById('token');const button=document.getElementById('submit-newsletter');
+if(/^[0-9a-f]{64}$/.test(token)){input.value=token;button.disabled=false;history.replaceState(null,'',location.pathname);}
+else document.getElementById('link-status').textContent='Open the complete link from your email, or contact admin@bmxii.online.';
+})();
+</script>{% endif %}
+<p><a href="/">Return to BmXII.org</a></p></article></main></body></html>

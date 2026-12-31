@@ -10,7 +10,7 @@ from flask import abort, redirect, session, url_for
 from sqlalchemy.exc import SQLAlchemyError
 
 from datetime import datetime, timezone
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, jsonify, make_response
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 
@@ -61,7 +61,13 @@ def draft_only():
 
 @app.route('/')
 def index():
-    return render_template('index.html', public_email=PUBLIC_EMAIL, inbox=INBOX, draft=draft_only())
+    return render_template('index.html', public_email=PUBLIC_EMAIL, inbox=INBOX,
+                           draft=draft_only(), newsletter_enabled=newsletter_enabled())
+
+
+def newsletter_enabled():
+    # Only show consent once the relay subscription flow is ready and approved.
+    return google_mail.enabled() and os.getenv('CONTACT_NEWSLETTER_ENABLED') == '1'
 
 PUBLIC_EMAIL = "gabriel@bmxii.org"
 INBOX = 'admin@bmxii.online'
@@ -143,7 +149,8 @@ def contact():
             return jsonify(error=text), code
         if code == 200:
             return redirect(url_for('received'), 303)
-        return render_template('index.html', public_email=PUBLIC_EMAIL, result=text), code
+        return render_template('index.html', public_email=PUBLIC_EMAIL, inbox=INBOX,
+                               draft=draft_only(), newsletter_enabled=newsletter_enabled(), result=text), code
 
     if draft_only():
         return reply(f'Online submission unavailable. Please email {INBOX} directly.', 503)
@@ -164,6 +171,8 @@ def contact():
     if len(values['message']) < 10:
         return reply('Please include at least 10 characters about your project.', 400)
     if google_mail.enabled():
+        if newsletter_enabled() and data.get('newsletter') == 'on':
+            values['newsletter'] = True
         reference = secrets.token_hex(5)
         try:
             if google_mail.submit(values, reference):
@@ -193,6 +202,31 @@ def contact():
         return text, 200
     app.logger.info('Inquiry %s accepted by SMTP server.', reference)
     return reply('Thank you. We received your inquiry.')
+
+
+@app.route('/newsletter/<action>', methods=['GET', 'POST'])
+def newsletter(action):
+    if action not in ('confirm', 'unsubscribe'):
+        abort(404)
+    outcome = None
+    unsubscribe = None
+    if request.method == 'POST':
+        token = request.form.get('token', '')
+        if not re.fullmatch(r'[0-9a-f]{64}', token):
+            outcome = 'invalid'
+        else:
+            try:
+                result = google_mail.newsletter_action(action, token)
+                outcome = result['status']
+                unsubscribe = result.get('unsubscribe_token')
+            except Exception:
+                outcome = 'retry'
+    response = make_response(render_template('newsletter.html', action=action,
+        outcome=outcome, unsubscribe=unsubscribe))
+    response.headers['Cache-Control'] = 'no-store'
+    response.headers['Referrer-Policy'] = 'no-referrer'
+    response.headers['X-Robots-Tag'] = 'noindex, nofollow'
+    return response
 
 
 @app.get('/received')
