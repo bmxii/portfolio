@@ -18,7 +18,7 @@
 <div class="columns">{% for title, description in service.areas %}<article><h3>{{ title }}</h3><p>{{ description }}</p></article>{% endfor %}</div></section>
 <section class="service-deliverables"><div><small>02 / Deliverables</small><h2>What to expect</h2><p>{{ service.scope_note }}</p></div><ul>{% for item in service.deliverables %}<li>{{ item }}</li>{% endfor %}</ul></section>
 {% if selected_projects %}<section class="projects-section"><small>03 / Related projects</small><h2>Our development work</h2>{% include '_project_cards.html' %}</section>{% else %}
-<section class="service-example"><div><small>03 / Concept</small><h2>E-Architecture™ in practice</h2><p>Connect the building design, renewable energy and smart security requirements at the planning stage.</p></div><figure><img src="/static/section.svg" alt="Architectural solar roof concept study" width="600" height="450"><figcaption>Residential concept study · not a completed project</figcaption></figure></section>
+<section class="service-example"><div><small>03 / Concept</small><h2>Integrated Building Systems</h2><p>Coordinate building design, renewable-energy systems and smart security through an integrated technical plan, with installation and commissioning scope defined before execution.</p></div><figure><img src="/static/section.svg" alt="Architectural solar roof concept study" width="600" height="450"><figcaption>Residential concept study · integrated systems</figcaption></figure></section>
 {% endif %}
 <section class="detail-cta"><div><small>YOUR PROJECT</small><h2>{{ service.callout }}</h2></div><a class="action" href="{{ url_for('index') }}#consultation">Request a consultation <span>↗</span></a></section>
 </main>
