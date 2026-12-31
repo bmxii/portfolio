@@ -4,9 +4,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BMXII Lab | Research, E-Architecture™ &amp; Ongoing Projects Live</title>
 {% include 'brand-icons.html' %}
-<meta name="description" content="Explore BMXII Lab's research directions in E-Architecture, energy, intelligent systems and software, plus dated updates on ongoing development.">
+<meta name="description" content="Explore BMXII Lab's research directions in E-Architecture, energy, intelligent systems and software, including blockchain and Secunit energy research, ongoing projects, and requests to collaborate or join the Lab.">
 <link rel="canonical" href="https://bmxii.org/lab">
-<link rel="stylesheet" href="/static/style.css?v=9">
+<link rel="stylesheet" href="/static/style.css?v=10">
+<script defer src="/static/lab-request.js?v=1"></script>
 </head>
 <body id="home">
 {% include '_site_header.html' %}
@@ -17,9 +18,9 @@
 <h1>BMXII Lab<span class="lab-mark">.</span></h1>
 <p class="lab-lead">Where research becomes practical innovation.</p>
 <p>BMXII Lab is equipped for electrical research, analysis and hardware prototyping. We bring evolving architecture, energy, smart building security, intelligent technology and software together to turn ideas into practical systems.</p>
-<div class="lab-actions"><a class="action" href="#ongoing">Ongoing Projects Live <span>↘</span></a><a class="text-link" href="#research">Explore research directions</a></div>
+<div class="lab-actions"><a class="action" href="#ongoing">Ongoing Projects Live <span>↘</span></a><a class="text-link" href="#research">Explore research directions</a><a class="text-link" href="#collaborate">Collaborate with the Lab ↗</a></div>
 </div>
-<figure class="lab-portrait"><img src="{{ url_for('static', filename='lab/workspace.webp') }}" width="896" height="1500" alt="Illustrated BMXII research workspace with a workstation, lab equipment and green wall branding"><figcaption>BMXII Lab · illustrative workspace visual</figcaption></figure>
+<figure class="lab-portrait"><img src="{{ url_for('static', filename='lab/workspace.webp') }}" width="896" height="1500" alt="Illustrated BMXII research workspace with a workstation, lab equipment and green wall branding"><figcaption>BMXII Lab · Workspace visualization</figcaption></figure>
 </section>
 <section id="research" class="lab-research">
 <small>01 / RESEARCH DIRECTIONS</small><h2>Physical systems.<br>Intelligent software.</h2>
@@ -32,7 +33,7 @@
 <a class="text-link" href="{{ url_for('service_detail', slug='e-architecture') }}">E-Architecture™ services ↗</a></div>
 </article>
 <article class="lab-discipline">
-<figure><img src="{{ url_for('static', filename='lab/software.webp') }}" width="1200" height="797" loading="lazy" alt="Reference photograph of application code and a mobile interface"><figcaption>Reference photograph · illustrative software development interface</figcaption></figure>
+<figure><img src="{{ url_for('static', filename='lab/software.webp') }}" width="1200" height="797" loading="lazy" alt="Reference photograph of application code and a mobile interface"><figcaption>Reference photograph · Software development interface</figcaption></figure>
 <div class="lab-discipline-copy"><small>02 / COMPUTING &amp; RESEARCH</small><h3>Software, data &amp; intelligent technology</h3><p>Explore usable interfaces, secure application architecture, data analysis and neural-network research questions, including ways to understand energy demand and occupancy patterns.</p>
 <details><summary>Explore the development approach</summary><p>Define the question, agree the scope, create a prototype and test the results against explicit requirements before describing it as production-ready.</p></details>
 <a class="text-link" href="{{ url_for('service_detail', slug='software-development') }}">Software development services ↗</a></div>
@@ -60,8 +61,43 @@
 <div><small>CLOSED ALPHA / MOBILE DEVELOPMENT</small><h3>In-to-In</h3><p>Android build 19 was available to invited Closed Alpha testers on 18 December 2026. iOS remains in development testing.</p><p class="lab-next"><strong>Current focus:</strong> device testing and release preparation. Image shows the public product page, not a signed-in interface.</p><a class="text-link" href="{{ url_for('project_detail', slug='in-to-in') }}">Project details ↗</a></div>
 </article>
 </div>
+<div class="lab-research-journal">
+<div class="lab-heading-row"><div><small>PUBLIC RESEARCH PROGRAMMES</small><h3>Research in progress.</h3></div><span class="lab-stage">EXPLORATORY R&amp;D</span></div>
+<p class="section-intro">Open research directions selected for public discussion. Results, implementation readiness and performance will be shared only when verified and approved for publication.</p>
+<div class="lab-programmes">
+<article class="lab-programme"><small>R&amp;D / BLOCKCHAIN TECHNOLOGY</small><h3>Blockchain &amp; verifiable data</h3><p>Investigating how distributed ledgers and cryptographic evidence can support the integrity and traceability of system records.</p><div class="lab-question"><strong>Research question:</strong> How can data provenance be made auditable while protecting private information and keeping verification practical?</div><a class="text-link" href="#collaborate">Contribute to this research ↗</a></article>
+<article class="lab-programme"><small>R&amp;D / ELECTRICAL HASHES</small><h3>Electrical Hashes &amp; NFT-linked records</h3><p>Exploring how hashes of electrical measurement records might be linked to NFT metadata to represent verifiable energy-related data.</p><div class="lab-question"><strong>Research question:</strong> How can measurement integrity, record authenticity and data consistency be evaluated across connected systems?</div><a class="text-link" href="#collaborate">Contribute to this research ↗</a></article>
+<article class="lab-programme"><small>R&amp;D / SECUNIT</small><h3>Secunit &amp; energy integration</h3><p>Exploring the integration of Secunit with energy-system data and Electrical Hashes, including how physical measurement records could connect to digital verification.</p><div class="lab-question"><strong>Research question:</strong> What interfaces, safeguards and validation criteria would be needed to connect hardware and data systems reliably?</div><a class="text-link" href="#collaborate">Contribute to this research ↗</a></article>
+</div>
+<p class="lab-research-note">These are research-stage initiatives, not offers of NFTs, tokens, financial products or energy entitlements. Hashes can attest to record integrity, not independently prove the accuracy of a physical measurement.</p>
+</div>
 <div class="lab-proof-note"><small>RESEARCH TO DELIVERY</small><h3>Work that can be reviewed.</h3><p>For a new commission, we establish the brief, scope, milestones, review criteria and specialist responsibilities before development. Explore our live web delivery work, and bring a new challenge for us to assess.</p><a class="text-link" href="{{ url_for('project_detail', slug='halt-shelter') }}">Explore the HALT Shelter case study ↗</a></div>
 </section>
+<section id="collaborate" class="lab-collaboration">
+<div class="lab-collab-copy"><small>03 / COLLABORATION &amp; MEMBERSHIP</small><h2>Build what comes next.</h2><p class="lab-lead">An invitation to engineers, developers, researchers and multidisciplinary innovators.</p><p>Tell us about your skills, research interests and how you would like to contribute to BMXII Lab. We consider collaboration proposals, research partnerships, volunteer contributions and prospective membership requests.</p>
+<div class="lab-process"><h3>What happens next</h3><ol><li><strong>Submit your request.</strong> Share your discipline and statement of interest.</li><li><strong>Review.</strong> We assess alignment with the Lab’s research interests.</li><li><strong>Discuss.</strong> If relevant, we contact you about scope, availability and next steps.</li></ol></div><p class="lab-form-note">Requests are reviewed individually. Submission does not confer membership, employment, access to facilities or a funded position.</p></div>
+<div class="lab-form-panel"><small>EXPRESSION OF INTEREST</small><h3>Lab collaboration request</h3>
+{% if lab_draft %}
+<p>Online submissions are temporarily unavailable. Email <a class="text-link" href="mailto:{{ inbox }}?subject=BMXII%20Lab%20collaboration%20request">{{ inbox }}</a> with your name, professional discipline, research area and intended contribution.</p>
+{% else %}
+<form id="labRequestForm" method="post" action="/api/lab-request">
+<input type="text" name="website" tabindex="-1" autocomplete="off" hidden>
+<label>Full name <span aria-hidden="true">*</span><input name="name" autocomplete="name" minlength="2" maxlength="120" required></label>
+<label>Email address <span aria-hidden="true">*</span><input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+<label>Professional discipline / expertise <span aria-hidden="true">*</span><input name="expertise" placeholder="e.g. Electrical engineering" maxlength="120" minlength="2" required></label>
+<label>Organization / affiliation (optional)<input name="organization" autocomplete="organization" maxlength="200"></label>
+<label class="wide">Request type <span aria-hidden="true">*</span><select name="request_type" required><option value="">Choose an engagement type</option>{% for item in lab_request_types %}<option>{{ item }}</option>{% endfor %}</select></label>
+<label class="wide">Primary research interest <span aria-hidden="true">*</span><select name="research_area" required><option value="">Choose a research area</option>{% for item in lab_areas %}<option>{{ item }}</option>{% endfor %}</select></label>
+<label class="wide">Professional profile / portfolio (optional)<input name="portfolio" type="url" maxlength="250" placeholder="https://..."></label>
+<label class="wide">Statement of interest <span aria-hidden="true">*</span><textarea name="message" rows="5" minlength="10" maxlength="3500" required placeholder="Describe your relevant experience, research interests and intended contribution."></textarea></label>
+<p class="wide lab-form-note">Only share information appropriate for initial professional review. Do not include identity documents, wallet credentials, private keys, confidential employer or client materials.</p>
+<p class="wide lab-form-note">We use your information to review and respond to your request. Read our <a href="{{ url_for('privacy') }}">privacy notice</a>. This is not a newsletter subscription.</p>
+<label class="newsletter-consent wide"><input type="checkbox" name="acknowledge" value="on" required><span>I understand that this request is subject to review and does not automatically confer membership or other engagement.</span></label>
+<button class="action wide" type="submit">Submit Lab request <span>↗</span></button>
+<p role="status" class="wide" tabindex="-1">{{ lab_result|default('') }}</p>
+</form>
+{% endif %}
+</div></section>
 <section class="detail-cta"><div><small>COLLABORATE WITH BMXII LAB</small><h2>Bring your next idea to the lab.</h2><p>Building, energy, research or digital product: start with a conversation about the problem and the outcome you need.</p></div><a class="action" href="{{ url_for('index') }}#consultation">Discuss a project <span>↗</span></a></section>
 </main>
 {% include '_site_footer.html' %}

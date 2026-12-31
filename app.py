@@ -69,7 +69,8 @@ def index():
 
 @app.get('/lab')
 def lab():
-    return render_template('lab.html')
+    return render_template('lab.html', lab_draft=draft_only(), inbox=INBOX,
+                           lab_request_types=LAB_REQUEST_TYPES, lab_areas=LAB_AREAS)
 
 
 @app.get('/projects/<slug>')
@@ -165,8 +166,27 @@ def notify(values, *, progress=None, reference=None):
                 smtp.close()
 
 
+LAB_REQUEST_TYPES = (
+    'Engineering or development collaboration',
+    'Research partnership',
+    'Volunteer contribution',
+    'Lab membership request',
+)
+LAB_AREAS = (
+    'E-Architecture and building systems',
+    'Electrical engineering and hardware prototyping',
+    'Energy systems and Secunit research',
+    'Blockchain, Electrical Hashes and NFT research',
+    'Software and application development',
+    'AI, neural networks and data analysis',
+    'Other interdisciplinary research',
+)
+
+
+@app.post('/api/lab-request')
 @app.post('/api/contact')
 def contact():
+    is_lab = request.path == '/api/lab-request'
     def reply(text, code=200):
         if request.is_json:
             if code == 200:
@@ -174,6 +194,10 @@ def contact():
             return jsonify(error=text), code
         if code == 200:
             return redirect(url_for('received'), 303)
+        if is_lab:
+            return render_template('lab.html', lab_draft=draft_only(), inbox=INBOX,
+                                   lab_request_types=LAB_REQUEST_TYPES, lab_areas=LAB_AREAS,
+                                   lab_result=text), code
         return render_template('index.html', public_email=PUBLIC_EMAIL, inbox=INBOX,
                                draft=draft_only(), newsletter_enabled=newsletter_enabled(), result=text,
                                selected_projects=list(PROJECTS.items()), process=PROCESS), code
@@ -196,13 +220,40 @@ def contact():
         return reply('Please enter a valid email address.', 400)
     if len(values['message']) < 10:
         return reply('Please include at least 10 characters about your project.', 400)
+    if is_lab:
+        request_type = data.get('request_type', '')
+        area = data.get('research_area', '')
+        expertise = data.get('expertise', '')
+        portfolio = data.get('portfolio', '')
+        if request_type not in LAB_REQUEST_TYPES or area not in LAB_AREAS:
+            return reply('Choose a valid request type and research area.', 400)
+        if not isinstance(expertise, str) or not 2 <= len(expertise.strip()) <= 120 or any(c in expertise for c in '\r\n\x00'):
+            return reply('Please provide your professional discipline or area of expertise.', 400)
+        if not isinstance(portfolio, str) or len(portfolio.strip()) > 250 or any(c in portfolio for c in '\r\n\x00'):
+            return reply('Check the optional portfolio link.', 400)
+        portfolio = portfolio.strip()
+        if portfolio and not re.fullmatch(r'https://[^\s]+', portfolio):
+            return reply('Please use an HTTPS portfolio or professional profile link.', 400)
+        if data.get('acknowledge') != 'on':
+            return reply('Please acknowledge that your request is subject to review.', 400)
+        if len(values['message']) > 3500:
+            return reply('Please limit your statement to 3,500 characters.', 400)
+        values['service'] = 'BMXII Lab: ' + request_type
+        details = [
+            'Request type: ' + request_type,
+            'Research area: ' + area,
+            'Professional discipline: ' + expertise.strip(),
+        ]
+        if portfolio:
+            details.append('Portfolio (applicant-provided link): ' + portfolio)
+        values['message'] = '\n'.join(details + ['', 'Statement of interest:', values['message']])
     if google_mail.enabled():
-        if newsletter_enabled() and data.get('newsletter') == 'on':
+        if not is_lab and newsletter_enabled() and data.get('newsletter') == 'on':
             values['newsletter'] = True
         reference = secrets.token_hex(5)
         try:
             if google_mail.submit(values, reference):
-                return reply('Thank you. Your inquiry was sent to BmXII.')
+                return reply('Thank you. Your Lab request was sent to BmXII for review.' if is_lab else 'Thank you. Your inquiry was sent to BmXII.')
         except Exception as exc:
             app.logger.warning('Google relay %s unconfirmed (%s)', reference, type(exc).__name__)
         return reply(f'We couldn’t confirm delivery. Please contact {INBOX} directly with reference {reference}.', 503)

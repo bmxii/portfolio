@@ -24,7 +24,7 @@ class LabTest(unittest.TestCase):
         page=self.client.get('/lab')
         self.assertEqual(page.status_code,200)
         for marker in ('Ongoing Projects Live', 'id="ongoing"', 'id="research"',
-                       'BMXII Lab · illustrative workspace visual', 'electrical research, analysis and hardware prototyping', 'Reference photograph · rooftop solar design study',
+                       'BMXII Lab · Workspace visualization', 'electrical research, analysis and hardware prototyping', 'Reference photograph · rooftop solar design study',
                        'Pre-launch', 'CLOSED ALPHA', 'href="/#consultation"',
                        'href="/projects/secxion"', 'href="/projects/in-to-in"', 'href="/projects/halt-shelter"'):
             self.assertIn(marker.lower(), page.get_data(as_text=True).lower())

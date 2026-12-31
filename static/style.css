@@ -233,3 +233,34 @@ input[hidden]{display:none}
 .lab-study h3{font-size:clamp(28px,3.5vw,46px)}
 .lab-study .text-link{color:#215f35}
 @media(max-width:800px){.lab-study{grid-template-columns:1fr}}
+
+/* Public research journal and professional Lab request intake. */
+.lab-research-journal{margin-top:64px;padding-top:35px;border-top:1px solid #ffffff42}
+.lab-research-journal h3{font-size:clamp(30px,4vw,52px);margin-block:18px}
+.lab-stage{font:600 12px/1.4 monospace;letter-spacing:.06em;color:var(--lime);border:1px solid #c2f48680;border-radius:30px;padding:8px 14px}
+.lab-programmes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin:32px 0 20px}
+.lab-programme{display:flex;flex-direction:column;align-items:flex-start;background:#183a2e;border:1px solid #ffffff25;border-radius:8px;padding:clamp(20px,2.6vw,34px);min-width:0}
+.lab-programme h3{font-size:clamp(26px,2.7vw,39px);overflow-wrap:anywhere}
+.lab-programme p{margin:0 0 18px;max-width:50ch}
+.lab-question{font-size:15px;line-height:1.5;border-top:1px solid #ffffff36;padding-top:16px;margin-bottom:20px}
+.lab-programme .text-link{color:var(--lime);font-size:14px;margin-top:auto}
+.lab-research-note{font-size:13px;max-width:75ch;color:#d0dfd0}
+.lab-preview-journal .text-link+.text-link{margin-top:14px}
+.lab-collaboration{background:#e6ecdf;color:var(--ink);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(25px,4vw,55px);align-items:start}
+.lab-collab-copy small{color:#416948}
+.lab-collab-copy h2{font-size:clamp(38px,5vw,74px)}
+.lab-collab-copy p{max-width:54ch}
+.lab-process{border-top:1px solid var(--rule);margin-top:35px;padding-top:14px}
+.lab-process h3{font-size:clamp(24px,3vw,34px)}
+.lab-process ol{padding-left:1.2em}
+.lab-process li{padding:8px 0;line-height:1.55}
+.lab-form-panel{background:var(--ink);color:var(--paper);padding:clamp(24px,3vw,42px);border-radius:9px;min-width:0}
+.lab-form-panel h3{font-size:clamp(32px,3.5vw,48px);margin:16px 0 28px}
+.lab-form-panel label>span[aria-hidden=true]{color:var(--lime)}
+.lab-form-panel select{max-width:100%}
+.lab-form-panel .lab-form-note{max-width:none}
+.lab-form-note{font-size:13px;line-height:1.5}
+.lab-form-panel .lab-form-note a{color:var(--lime);text-decoration:underline}
+.lab-form-panel .newsletter-consent{font-size:14px}
+@media(max-width:1000px){.lab-programmes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.lab-programmes,.lab-collaboration{grid-template-columns:1fr}}
