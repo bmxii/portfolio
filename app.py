@@ -67,6 +67,11 @@ def index():
                            selected_projects=list(PROJECTS.items()), process=PROCESS)
 
 
+@app.get('/lab')
+def lab():
+    return render_template('lab.html')
+
+
 @app.get('/projects/<slug>')
 def project_detail(slug):
     project = PROJECTS.get(slug)

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMXII Lab | Research, E-Architecture™ &amp; Ongoing Projects Live</title>
+{% include 'brand-icons.html' %}
+<meta name="description" content="Explore BMXII Lab's research directions in E-Architecture, energy, intelligent systems and software, plus dated updates on ongoing development.">
+<link rel="canonical" href="https://bmxii.org/lab">
+<link rel="stylesheet" href="/static/style.css?v=9">
+</head>
+<body id="home">
+{% include '_site_header.html' %}
+<main>
+<section class="lab-hero">
+<div class="lab-hero-copy">
+<small>BOARDMAN12 / RESEARCH &amp; DEVELOPMENT</small>
+<h1>BMXII Lab<span class="lab-mark">.</span></h1>
+<p class="lab-lead">Where research becomes practical innovation.</p>
+<p>We bring evolving architecture, energy analysis, smart building security, intelligent technology and software together to explore how ideas can become useful systems.</p>
+<div class="lab-actions"><a class="action" href="#ongoing">Ongoing Projects Live <span>↘</span></a><a class="text-link" href="#research">Explore research directions</a></div>
+</div>
+<figure class="lab-portrait"><img src="{{ url_for('static', filename='lab/workspace.webp') }}" width="896" height="1500" alt="Illustrated BMXII research workspace with a workstation, lab equipment and green wall branding"><figcaption>AI-assisted concept visualization · envisioned BMXII Lab workspace</figcaption></figure>
+</section>
+<section id="research" class="lab-research">
+<small>01 / RESEARCH DIRECTIONS</small><h2>Physical systems.<br>Intelligent software.</h2>
+<p class="lab-lead">An integrated approach to problems that start in the built environment and extend to the digital systems that support it.</p>
+<div class="lab-discipline-grid">
+<article class="lab-discipline">
+<figure><img src="{{ url_for('static', filename='lab/energy.webp') }}" width="1200" height="674" loading="lazy" alt="Aerial reference photograph of solar panels mounted on a residential roof"><figcaption>Reference photograph · rooftop solar design study</figcaption></figure>
+<div class="lab-discipline-copy"><small>01 / E-ARCHITECTURE™</small><h3>Energy, architecture &amp; building systems</h3><p>Explore passive design, rooftop solar options, essential-load planning, building controls and the relationship between site, occupants and energy demand.</p>
+<details><summary>Explore the analysis approach</summary><p>Understand the site and constraints, compare design options, identify required assessments and agree on specialist responsibilities before implementation.</p></details>
+<a class="text-link" href="{{ url_for('service_detail', slug='e-architecture') }}">E-Architecture™ services ↗</a></div>
+</article>
+<article class="lab-discipline">
+<figure><img src="{{ url_for('static', filename='lab/software.webp') }}" width="1200" height="797" loading="lazy" alt="Reference photograph of application code and a mobile interface"><figcaption>Reference photograph · illustrative software development interface</figcaption></figure>
+<div class="lab-discipline-copy"><small>02 / COMPUTING &amp; RESEARCH</small><h3>Software, data &amp; intelligent technology</h3><p>Explore usable interfaces, secure application architecture, data analysis and neural-network research questions, including ways to understand energy demand and occupancy patterns.</p>
+<details><summary>Explore the development approach</summary><p>Define the question, agree the scope, create a prototype and test the results against explicit requirements before describing it as production-ready.</p></details>
+<a class="text-link" href="{{ url_for('service_detail', slug='software-development') }}">Software development services ↗</a></div>
+</article>
+</div>
+<article class="lab-study">
+<figure><img src="{{ url_for('static', filename='section.svg') }}" width="600" height="450" loading="lazy" alt="Architectural concept drawing of a two-storey home with rooftop solar panels"><figcaption>Concept study · integrated residential systems</figcaption></figure>
+<div><small>DESIGN STUDY / BUILT ENVIRONMENT</small><h3>A home designed around resilience.</h3><p>One E-Architecture™ concept brings thermal comfort, rooftop solar, essential-power planning, access control and intelligent building systems into a single design discussion.</p><p>Questions to investigate: how the site performs in heat, what loads need backup power, and how occupants interact with their building controls.</p><a class="text-link" href="{{ url_for('service_detail', slug='e-architecture') }}">Explore integrated design ↗</a></div>
+</article>
+<div class="lab-security">
+<div><small>03 / SMART BUILDINGS</small><h3>Advanced security &amp; intelligent controls</h3></div>
+<div><p>Consider access control, intrusion detection, privacy-conscious monitoring and environmental controls as part of building planning, rather than isolated devices.</p><p>Each research direction can be developed into a clearly scoped design or feasibility study around a client’s requirements.</p></div>
+</div>
+</section>
+<section id="ongoing" class="lab-ongoing">
+<div class="lab-heading-row"><div><small>02 / PUBLIC PROJECT JOURNAL</small><h2>Ongoing Projects Live<span class="lab-mark">.</span></h2></div><div class="lab-date"><span class="lab-dot" aria-hidden="true"></span> Latest editorial update<br><strong><time datetime="2026-12-31">31 December 2026</time></strong></div></div>
+<p class="section-intro">Follow selected work at its actual stage. Our public milestone journal shares verified, publication-ready updates as each project advances.</p>
+<div class="lab-journal">
+<article class="lab-update">
+<img src="{{ url_for('static', filename='projects/secxion-desktop.webp') }}" width="1240" height="852" loading="lazy" alt="Actual Secxion public web interface">
+<div><small>PRE-LAUNCH / WEB · DESKTOP · MOBILE</small><h3>Secxion</h3><p>Cross-platform digital commerce application under development. Development spans web, desktop and mobile, with the public web interface and account screens available to review.</p><p class="lab-next"><strong>Current focus:</strong> launch preparation and cross-platform development.</p><a class="text-link" href="{{ url_for('project_detail', slug='secxion') }}">Project details ↗</a></div>
+</article>
+<article class="lab-update">
+<img src="{{ url_for('static', filename='projects/intoin-public.webp') }}" width="1240" height="852" loading="lazy" alt="Actual In-to-In public product information page">
+<div><small>CLOSED ALPHA / MOBILE DEVELOPMENT</small><h3>In-to-In</h3><p>Android build 19 was available to invited Closed Alpha testers on 18 December 2026. iOS remains in development testing.</p><p class="lab-next"><strong>Current focus:</strong> device testing and release preparation. Image shows the public product page, not a signed-in interface.</p><a class="text-link" href="{{ url_for('project_detail', slug='in-to-in') }}">Project details ↗</a></div>
+</article>
+</div>
+<div class="lab-proof-note"><small>RESEARCH TO DELIVERY</small><h3>Work that can be reviewed.</h3><p>For a new commission, we establish the brief, scope, milestones, review criteria and specialist responsibilities before development. Explore our live web delivery work, and bring a new challenge for us to assess.</p><a class="text-link" href="{{ url_for('project_detail', slug='halt-shelter') }}">Explore the HALT Shelter case study ↗</a></div>
+</section>
+<section class="detail-cta"><div><small>COLLABORATE WITH BMXII LAB</small><h2>Bring your next idea to the lab.</h2><p>Building, energy, research or digital product: start with a conversation about the problem and the outcome you need.</p></div><a class="action" href="{{ url_for('index') }}#consultation">Discuss a project <span>↗</span></a></section>
+</main>
+{% include '_site_footer.html' %}
+</body>
+</html>

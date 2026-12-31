@@ -7,7 +7,7 @@
 {% include 'brand-icons.html' %}
 <meta name="description" content="Explore Boardman12’s E-Architecture™ (Evolving Architecture) approach: advanced building security, smart controls, sustainable energy, neural network research and software development.">
 <link rel="canonical" href="https://bmxii.org/">
-<link rel="stylesheet" href="/static/style.css?v=8">
+<link rel="stylesheet" href="/static/style.css?v=9">
 <script defer src="/static/main.js?v=6"></script>
 </head>
 <body id="home">
@@ -29,6 +29,17 @@
 <article><h3>Neural network research</h3><p>We study how neural networks learn patterns from data. One research question is how changes in weather and occupancy can help predict a building’s energy needs.</p></article>
 <article><h3>Software and application development</h3><p>We turn ideas into prototypes, web platforms and mobile apps. We start with the task a person needs to complete, then design the interface and the systems behind it.</p><a class="text-link" href="{{ url_for('service_detail', slug='software-development') }}">Explore software development <span>↗</span></a></article>
 </div></section>
+<section id="lab" class="lab-preview">
+<div class="lab-preview-title"><div><small>RESEARCH &amp; DEVELOPMENT / BMXII LAB</small><h2>From research<br>to real-world systems.</h2><p>Explore research and analysis across E-Architecture™, sustainable energy, smart building security, intelligent technology and software.</p></div><a class="action" href="{{ url_for('lab') }}">Enter BMXII Lab <span>↗</span></a></div>
+<div class="lab-preview-grid">
+<figure class="lab-preview-workspace"><img src="{{ url_for('static', filename='lab/workspace.webp') }}" width="896" height="1500" loading="lazy" alt="Concept illustration of a green-branded BMXII research workspace"><figcaption>AI-assisted lab concept visualization</figcaption></figure>
+<div class="lab-preview-stack">
+<figure><img src="{{ url_for('static', filename='lab/energy.webp') }}" width="1200" height="674" loading="lazy" alt="Reference photograph of rooftop solar panels"><figcaption>Energy &amp; built environment · reference photograph</figcaption></figure>
+<figure><img src="{{ url_for('static', filename='lab/software.webp') }}" width="1200" height="797" loading="lazy" alt="Reference photograph of coding and a mobile interface"><figcaption>Software development · reference photograph</figcaption></figure>
+</div>
+<div class="lab-preview-journal"><small>PROJECT JOURNAL</small><h3>Ongoing Projects Live</h3><p>Follow public updates on our work in development, learn about research directions and see what has been verified.</p><a class="text-link" href="{{ url_for('lab') }}#ongoing">See what we're building ↗</a></div>
+</div>
+</section>
 <section id="projects" class="projects-section">
 <small>02 &nbsp; / &nbsp; Selected projects</small><h2>Work in the real world.</h2>
 <p class="section-intro">A selection of BmXII development work, from live client websites to products in the testing and pre-launch stages.</p>
