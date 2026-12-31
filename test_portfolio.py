@@ -17,7 +17,7 @@ class PortfolioPagesTest(unittest.TestCase):
                        'name="newsletter" value="on"', 'action="/api/contact"',
                        'Smart building security systems', 'Evolving Architecture',
                        '/projects/secxion', '/projects/halt-shelter', '/projects/in-to-in',
-                       '/services/software-development', '/services/e-architecture', '/services/ai-integration'):
+                       '/services/software-development', '/services/e-architecture', '/services/ai-integration', 'CERTIFICATIONS AND LICENSING', '2623090261667'):
             self.assertIn(marker, home)
         self.assertNotIn('name="newsletter" value="on" checked', home)
         invalid = self.client.post('/api/contact', json={})

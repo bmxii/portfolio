@@ -26,8 +26,9 @@ class LabTest(unittest.TestCase):
         for marker in ('Ongoing Projects Live', 'id="ongoing"', 'id="research"', 'Applied AI &amp; neural networks', '/services/ai-integration',
                        'BMXII Lab · Workspace visualization', 'electrical research, analysis and hardware prototyping', 'Reference photograph · rooftop solar design study',
                        'Pre-launch', 'CLOSED ALPHA', 'href="/#consultation"',
-                       'href="/projects/secxion"', 'href="/projects/in-to-in"', 'href="/projects/halt-shelter"'):
+                       'href="/projects/secxion"', 'href="/projects/in-to-in"', 'Integrated AI.', 'energy-demand forecasting'):
             self.assertIn(marker.lower(), page.get_data(as_text=True).lower())
+        self.assertNotIn('href="/projects/halt-shelter"', page.get_data(as_text=True))
         for asset in ('workspace.webp','energy.webp','software.webp'):
             with self.client.get('/static/lab/'+asset) as img:
                 self.assertEqual(img.status_code,200)
