@@ -7,7 +7,7 @@ import google_mail
 from portfolio_content import PROJECTS, SERVICES, PROCESS
 from email.message import EmailMessage
 from dotenv import load_dotenv
-from flask import abort, redirect, session, url_for
+from flask import abort, g, redirect, session, url_for
 from sqlalchemy.exc import SQLAlchemyError
 
 from datetime import datetime, timezone
@@ -27,11 +27,58 @@ app.config.update(
     MAX_CONTENT_LENGTH=65536,
     SECRET_KEY=os.getenv('FLASK_SECRET_KEY'),
     SESSION_COOKIE_SECURE=True,
+    SESSION_COOKIE_HTTPONLY=True,
+    SEND_FILE_MAX_AGE_DEFAULT=86400,
     SESSION_COOKIE_SAMESITE='Strict',
     SQLALCHEMY_ENGINE_OPTIONS={'hide_parameters': True, 'pool_pre_ping': True},
 )
 db = SQLAlchemy(app)
 migrate = Migrate(app, db)
+
+
+@app.before_request
+def security_context():
+    # A fresh nonce lets the newsletter's small inline script run while
+    # preventing arbitrary inline JavaScript.
+    g.csp_nonce = secrets.token_urlsafe(24)
+    # Reject cross-site browser form posts. This does not replace
+    # the relay's server-side input checks and abuse throttling.
+    if request.method == 'POST' and request.headers.get('Sec-Fetch-Site') == 'cross-site':
+        abort(403)
+
+
+@app.after_request
+def protect_response(response):
+    response.headers.setdefault('X-Content-Type-Options', 'nosniff')
+    response.headers.setdefault('X-Frame-Options', 'DENY')
+    response.headers.setdefault('Referrer-Policy', 'strict-origin-when-cross-origin')
+    response.headers.setdefault('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
+    # HTTP clients ignore HSTS. Do not include subdomains or preload without
+    # independently checking the other services on the domain.
+    if request.is_secure or os.getenv('RENDER') == 'true':
+        response.headers.setdefault('Strict-Transport-Security', 'max-age=15552000')
+    if response.mimetype == 'text/html':
+        response.headers.setdefault('Content-Security-Policy',
+            "default-src 'none'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; "
+            "frame-src 'none'; form-action 'self'; "
+            f"script-src 'self' 'nonce-{g.csp_nonce}'; "
+            "style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+            "font-src 'self'; connect-src 'self'")
+        response.headers.setdefault('Cache-Control', 'no-cache')
+    if request.path.startswith(('/admin/', '/newsletter/', '/api/')) or request.method not in ('GET', 'HEAD'):
+        response.headers['Cache-Control'] = 'no-store'
+    if request.path.startswith('/admin/'):
+        response.headers['X-Robots-Tag'] = 'noindex, nofollow'
+    return response
+
+
+@app.get('/healthz')
+def healthz():
+    # Process readiness only. Does not send email, query personal data,
+    # or reveal credentials, software versions or provider details.
+    response = jsonify(status='ok')
+    response.headers['Cache-Control'] = 'no-store'
+    return response
 
 # Message model for storing contact form submissions
 class Message(db.Model):

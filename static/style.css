@@ -19,7 +19,7 @@ section{padding-block:clamp(64px,7vw,128px)}
 }
 #philosophy::before{
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(125deg,#00ff4119,#00ffff19),url('/static/hero.png') center / min(100vw,1800px) auto no-repeat,linear-gradient(#071a17,#071a17);
+  background:linear-gradient(125deg,#00ff4119,#00ffff19),url('/static/hero.webp') center / min(100vw,1800px) auto no-repeat,linear-gradient(#071a17,#071a17);
   background-position:center,center calc(41svh - min(50vw,900px)),center
 }
 .profile{
@@ -283,3 +283,7 @@ input[hidden]{display:none}
 .energy-credits p{max-width:85ch;line-height:1.6}
 .energy-credits a,.energy-gallery>.text-link{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:700px){.energy-grid{grid-template-columns:1fr}.energy-grid .energy-feature{grid-column:auto}.energy-grid .energy-feature img{aspect-ratio:16/10}.energy-grid .energy-portrait img{aspect-ratio:4/5}.energy-grid figcaption{padding:13px 16px}}
+
+/* Visible keyboard focus for links, buttons and form inputs. */
+:focus-visible{outline:3px solid #5f8b35;outline-offset:4px}
+body:not(.light) header :focus-visible, #philosophy :focus-visible, #consultation :focus-visible{outline-color:var(--lime)}
