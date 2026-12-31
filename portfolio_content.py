@@ -72,17 +72,17 @@ SERVICES = {
     "e-architecture": {
         "title": "E-Architecture™ | Evolving Architecture",
         "short": "E-Architecture™",
-        "intro": "An integrated approach to planning spaces, sustainable energy, intelligent building controls and advanced security technology from the earliest design stages.",
+        "intro": "Engineering-led project delivery integrating architecture, sustainable energy, intelligent building controls and advanced security technology from design requirements through scoped implementation and handover.",
         "areas": [
-            ("Architecture & building systems", "Plan functional spaces around occupants, site conditions, natural airflow, daylight and the systems that support everyday use."),
-            ("Sustainable energy & resources", "Compare demand reduction, renewable energy options, essential-load backup and responsible use of water and materials."),
-            ("Smart building security", "Consider access control, intrusion detection and privacy-conscious monitoring as part of the building design and control systems."),
-            ("Intelligent technology & research", "Explore neural network research, building data and software interfaces for monitoring and managing environmental and energy needs."),
+            ("Architecture & building systems", "Develop coordinated architectural and building-system designs around site conditions, occupants, airflow, daylight and operational requirements."),
+            ("Sustainable energy & resources", "Assess demand, specify renewable energy and essential-load backup strategies, and plan efficient use of water and materials."),
+            ("Smart building security", "Integrate access control, intrusion detection and privacy-conscious monitoring into coordinated building and intelligent control designs."),
+            ("Intelligent technology & research", "Develop and evaluate intelligent control concepts, building data interfaces and neural-network research applications for monitoring environmental and energy performance."),
         ],
-        "deliverables": ["Project requirements and integrated concept study", "Architectural and building systems planning within the agreed scope", "Energy, security and smart-control requirements assessment", "Design documentation and next-step recommendations as agreed"],
+        "deliverables": ["Project requirements and coordinated design brief", "Architectural and building systems plans within the agreed scope", "Energy, security and smart-control requirements and system design", "Implementation, testing and handover documentation as agreed"],
         "projects": [],
-        "callout": "Planning a new building or improving an existing one? Tell us about the site, your priorities, energy requirements and security needs.",
-        "scope_note": "Every engagement starts with scope and site requirements. Specialist design approvals, installation, engineering sign-off and regulatory responsibilities are established before commissioning work.",
+        "callout": "Ready to commission a new building or upgrade an existing one? Share your site, project requirements, energy priorities and security needs.",
+        "scope_note": "Delivery follows an agreed scope, technical review criteria and applicable approvals. Installation, commissioning, specialist sign-off and regulatory responsibilities are defined before project execution.",
     },
 }
 
